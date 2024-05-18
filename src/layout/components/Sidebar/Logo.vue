@@ -25,7 +25,8 @@ export default {
   },
   data() {
     return {
-      title: 'ELADMIN-后台管理',
+      // title: 'ELADMIN-后台管理',
+      title: '矿物结构浮选药剂-数据库',
       logo: Logo
     }
   }
@@ -55,8 +56,8 @@ export default {
     width: 100%;
 
     & .sidebar-logo {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       vertical-align: middle;
       margin-right: 6px;
     }

@@ -1,8 +1,12 @@
 <template>
   <div class="login" :style="'background-image:url('+ Background +');'">
+    <div class="website">
+      <el-image class="csu-logo" :src="CSULogo" alt=""></el-image>
+      <el-image class="title-logo" :src="TitleLogo" alt=""></el-image>
+    </div>
     <el-form ref="loginForm" :model="loginForm" :rules="loginRules" label-position="left" label-width="0px" class="login-form">
       <h3 class="title">
-        ELADMIN 后台管理系统
+        用户登录
       </h3>
       <el-form-item prop="username">
         <el-input v-model="loginForm.username" type="text" auto-complete="off" placeholder="账号">
@@ -33,11 +37,11 @@
       </el-form-item>
     </el-form>
     <!--  底部  -->
-    <div v-if="$store.state.settings.showFooter" id="el-login-footer">
-      <span v-html="$store.state.settings.footerTxt" />
-      <span v-if="$store.state.settings.caseNumber"> ⋅ </span>
-      <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">{{ $store.state.settings.caseNumber }}</a>
-    </div>
+<!--    <div v-if="$store.state.settings.showFooter" id="el-login-footer">-->
+<!--      <span v-html="$store.state.settings.footerTxt" />-->
+<!--      <span v-if="$store.state.settings.caseNumber"> ⋅ </span>-->
+<!--      <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">{{ $store.state.settings.caseNumber }}</a>-->
+<!--    </div>-->
   </div>
 </template>
 
@@ -47,12 +51,16 @@ import Config from '@/settings'
 import { getCodeImg } from '@/api/login'
 import Cookies from 'js-cookie'
 import qs from 'qs'
-import Background from '@/assets/images/background.jpeg'
+import Background from '@/assets/images/background.jpg'
+import TitleLogo from '@/assets/images/title_logo.png'
+import CSULogo from '@/assets/images/csu_logo.png'
 export default {
   name: 'Login',
   data() {
     return {
       Background: Background,
+      TitleLogo: TitleLogo,
+      CSULogo: CSULogo,
       codeUrl: '',
       cookiePass: '',
       loginForm: {
@@ -170,10 +178,24 @@ export default {
 <style rel="stylesheet/scss" lang="scss">
   .login {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: start;
     align-items: center;
     height: 100%;
     background-size: cover;
+  }
+  .website{
+    margin-top: 60px;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .csu-logo{
+      width: 450px;
+    }
+    .title-logo{
+      width: 1000px;
+    }
   }
   .title {
     margin: 0 auto 30px auto;

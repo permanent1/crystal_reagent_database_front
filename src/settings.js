@@ -2,7 +2,8 @@ module.exports = {
   /**
    * @description 网站标题
    */
-  title: 'ELADMIN',
+  // title: 'ELADMIN',
+  title: 'CRDATABASE',
   /**
    * @description 是否显示 tagsView
    */

@@ -13,16 +13,16 @@
       <!--如果想在工具栏加入更多按钮，可以使用插槽方式， slot = 'left' or 'right'-->
       <crudOperation :permission="permission" />
       <!--表单组件-->
-      <el-dialog :close-on-click-modal="false" :before-close="crud.cancelCU" :visible.sync="crud.status.cu > 0" :title="crud.status.title" width="800px">
-        <el-form ref="form" :model="form" :rules="rules" size="small" label-width="150px">
-          <el-form-item label="矿物名称" prop="name">
-            <el-input v-model="form.name" :style="formItemWidth" />
+      <el-dialog :close-on-click-modal="false" :before-close="crud.cancelCU" :visible.sync="crud.status.cu > 0" :title="crud.status.title" width="780px">
+        <el-form ref="form" :model="form" :rules="rules" size="small" label-width="130px">
+          <el-form-item label="矿物名称" prop="name" style="display: inline-block">
+            <el-input v-model="form.name" style="width: 230px" />
           </el-form-item>
-          <el-form-item label="矿物种类" prop="kindId">
+          <el-form-item label="矿物种类" prop="kindId" style="display: inline-block">
             <el-select
               v-model="form.kindId"
               :load-options="getKinds"
-              style="width: 178px"
+              style="width: 230px"
               placeholder="选择类别"
             >
               <el-option
@@ -33,101 +33,195 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="矿物中所含元素组成">
-            <el-input v-model="form.elementComposition" :style="formItemWidth" />
+          <el-form-item label="元素组成" style="display: inline-block">
+            <el-input v-model="form.elementComposition" style="width: 230px" />
           </el-form-item>
-          <el-form-item label="矿物化学式">
-            <el-input v-model="form.chemicalFormula" :style="formItemWidth" />
+          <el-form-item label="矿物化学式" style="display: inline-block">
+            <el-input v-model="form.chemicalFormula" style="width: 230px" />
           </el-form-item>
-          <el-form-item label="矿物晶体结构图">
-            <el-input v-model="form.crystalStructure" :rows="3" type="textarea" :style="formItemWidth" />
+          <el-form-item label="晶体结构">
+            <el-input v-model="form.crystalStructure" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="矿物晶体空间群">
-            <el-input v-model="form.crystalSpaceGroup" :style="formItemWidth" />
+          <el-form-item label="晶体空间群" style="display: inline-block">
+            <el-input v-model="form.crystalSpaceGroup" style="width: 230px" />
           </el-form-item>
-          <el-form-item label="主要理解面">
-            <el-input v-model="form.mainCleavagePlane1" :style="formItemWidth" />
+          <el-form-item label="电子能级能量" style="display: inline-block">
+            <el-input v-model="form.electionEnergyEv1" style="width: 230px" />
           </el-form-item>
-          <el-form-item label="主要理解面1侧视图">
-            <el-input v-model="form.mainCleavagePlane1Sideview" :rows="3" type="textarea" :style="formItemWidth" />
+          <el-form-item label="矿物性质计算方法">
+            <el-input v-model="form.calculationMethod1" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="主要理解面1俯视图">
-            <el-input v-model="form.mainCleavagePlane1Topview" :rows="3" type="textarea" :style="formItemWidth" />
+          <el-form-item label="电荷分布">
+            <el-input v-model="form.chargeDistribution1" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="更新时间">
-            <el-input v-model="form.updateTime" :style="formItemWidth" />
+          <el-form-item label="能带分布">
+            <el-input v-model="form.energyBand1" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="用于计算矿物性质的计算方法">
-            <el-input v-model="form.calculationMethod1" :style="formItemWidth" />
+          <el-form-item label="态密度分布">
+            <el-input v-model="form.densityOfState1" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="电子能级能量">
-            <el-input v-model="form.electionEnergyEv1" :style="formItemWidth" />
+          <el-form-item label="能带间隙" style="display: inline-block">
+            <el-input v-model="form.bandGap1" style="width: 230px" />
           </el-form-item>
-          <el-form-item label="电荷分布情况">
-            <el-input v-model="form.chargeDistribution1" :style="formItemWidth" />
+          <el-form-item label="主要理解面" style="display: inline-block">
+            <el-input v-model="form.mainCleavagePlane1" style="width: 230px" />
           </el-form-item>
-          <el-form-item label="能带间隙">
-            <el-input v-model="form.bandGap1" :style="formItemWidth" />
+          <el-form-item label="主要理解面侧视图">
+            <el-input v-model="form.mainCleavagePlane1Sideview" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="能带分布情况图">
-            <el-input v-model="form.energyBand1" :style="formItemWidth" />
+          <el-form-item label="主要理解面俯视图">
+            <el-input v-model="form.mainCleavagePlane1Topview" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="态密度分布情况图">
-            <el-input v-model="form.densityOfState1" :style="formItemWidth" />
+          <el-form-item label="表面性质计算方法">
+            <el-input v-model="form.calculationMethod2" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="用于计算表面性质的计算方法">
-            <el-input v-model="form.calculationMethod2" :style="formItemWidth" />
+          <el-form-item label="表面原子层数" style="display: inline-block">
+            <el-input-number v-model.number="form.numberOfAtomicLayers1" :min="0" controls-position="right" style="width: 100px;" />
           </el-form-item>
-          <el-form-item label="表面原子层数">
-            <el-input v-model="form.numberOfAtomicLayers1" :style="formItemWidth" />
+          <el-form-item label="表面能量" style="display: inline-block" label-width="100px">
+            <el-input v-model="form.surfaceEnergyJm21" style="width: 150px" />
           </el-form-item>
-          <el-form-item label="表面能量">
-            <el-input v-model="form.surfaceEnergyJm21" :style="formItemWidth" />
+          <el-form-item label="表面能带间隙" style="display: inline-block">
+            <el-input v-model="form.bandGapEv2" style="width: 110px" />
           </el-form-item>
-          <el-form-item label="表面电荷分布情况图">
-            <el-input v-model="form.chargeDistribution2" :style="formItemWidth" />
+          <el-form-item label="表面电荷分布">
+            <el-input v-model="form.chargeDistribution2" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="表面能带间隙">
-            <el-input v-model="form.bandGapEv2" :style="formItemWidth" />
+          <el-form-item label="表面能带分布">
+            <el-input v-model="form.energyBand2" style="width: 595px" />
           </el-form-item>
-          <el-form-item label="表面能带分布情况图">
-            <el-input v-model="form.energyBand2" :style="formItemWidth" />
-          </el-form-item>
-          <el-form-item label="表面电子态密度分布情况图">
-            <el-input v-model="form.densityOfState2" :style="formItemWidth" />
+          <el-form-item label="表面电子态密度">
+            <el-input v-model="form.densityOfState2" style="width: 595px" />
           </el-form-item>
         </el-form>
         <div slot="footer" class="dialog-footer">
-          <el-button type="text" @click="crud.cancelCU">取消</el-button>
+          <el-button type="text" style="margin-right: 15px" @click="crud.cancelCU">取消</el-button>
           <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
         </div>
       </el-dialog>
       <!--数据详情-->
-      <el-dialog :close-on-click-modal="false" :visible.sync="detailFormVisible" :title="crud.status.title" width="800px">
-        <el-descriptions title="矿物结构详细信息" :model="form" direction="vertical" :column="4" border>
-          <el-descriptions-item label="矿物名称">{{ form.name }}</el-descriptions-item>
-          <el-descriptions-item label="矿物种类">
-            <el-tag size="small">氧化物</el-tag>
+      <el-dialog :close-on-click-modal="false" :visible.sync="detailFormVisible" width="900px">
+        <el-descriptions title="矿物结构详细信息" direction="vertical" :column="5" border>
+          <el-descriptions-item label="矿物名称">{{ detailFormData.name }}</el-descriptions-item>
+          <el-descriptions-item label="元素组成">{{ detailFormData.elementComposition }}</el-descriptions-item>
+          <el-descriptions-item label="化学式">{{ detailFormData.chemicalFormula }}</el-descriptions-item>
+          <el-descriptions-item label="矿物种类" :span="2">
+            <el-tag size="small">{{ getKindById(detailFormData.kindId) }}</el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="元素组成">{{ form.name }}</el-descriptions-item>
-          <el-descriptions-item label="化学式">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="晶体结构" :span="2">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="晶体空间群">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="主要理解面">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="主要理解面侧视图" :span="2">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="主要理解面俯视图" :span="2">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="矿物性质计算方法" :span="2">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="电子能级能量">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="电荷分布">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="能带间隙">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="态密度分布">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="表面性质计算方法" :span="2">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="表面原子层数">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="表面能量">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="表面电荷分布">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="表面能带间隙">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="表面能带分布">Fe,O</el-descriptions-item>
-          <el-descriptions-item label="表面电子态密度">江苏省苏州市吴中区吴中大道 1188 号</el-descriptions-item>
+          <el-descriptions-item label="晶体结构">
+            <el-image
+              :src="detailFormData.crystalStructure"
+              :preview-src-list="[detailFormData.crystalStructure]"
+              fit="contain"
+              lazy
+              style="width: 150px; height: 150px;"
+            >
+              <div slot="error">
+                <i class="el-icon-document" />
+              </div>
+            </el-image>
+          </el-descriptions-item>
+          <el-descriptions-item label="晶体空间群">{{ detailFormData.crystalSpaceGroup }}</el-descriptions-item>
+          <el-descriptions-item label="矿物性质计算方法" :span="2">{{ detailFormData.calculationMethod1 }}</el-descriptions-item>
+          <el-descriptions-item label="电子能级能量">{{ detailFormData.electionEnergyEv1 }}</el-descriptions-item>
+          <el-descriptions-item label="电荷分布">{{ detailFormData.chargeDistribution1 }}</el-descriptions-item>
+          <el-descriptions-item label="能带间隙">{{ detailFormData.bandGap1 }}</el-descriptions-item>
+          <el-descriptions-item label="能带分布">
+            <el-image
+              :src=" detailFormData.energyBand1 "
+              :preview-src-list="[detailFormData.energyBand1]"
+              fit="contain"
+              lazy
+              style="width: 150px; height: 150px;"
+            >
+              <div slot="error">
+                <i class="el-icon-document" />
+              </div>
+            </el-image>
+          </el-descriptions-item>
+          <el-descriptions-item label="态密度分布">
+            <el-image
+              :src=" detailFormData.densityOfState1 "
+              :preview-src-list="[detailFormData.densityOfState1]"
+              fit="contain"
+              lazy
+              style="width: 150px; height: 150px;"
+            >
+              <div slot="error">
+                <i class="el-icon-document" />
+              </div>
+            </el-image>
+          </el-descriptions-item>
+          <el-descriptions-item label="主要理解面">{{ detailFormData.mainCleavagePlane1 }}</el-descriptions-item>
+          <el-descriptions-item label="主要理解面侧视图">
+            <el-image
+              :src=" detailFormData.mainCleavagePlane1Sideview "
+              :preview-src-list="[detailFormData.mainCleavagePlane1Sideview]"
+              fit="contain"
+              lazy
+              style="width: 150px; height: 150px;"
+            >
+              <div slot="error">
+                <i class="el-icon-document" />
+              </div>
+            </el-image>
+          </el-descriptions-item>
+          <el-descriptions-item label="主要理解面俯视图" >
+            <el-image
+              :src=" detailFormData.mainCleavagePlane1Topview "
+              :preview-src-list="[detailFormData.mainCleavagePlane1Topview]"
+              fit="contain"
+              lazy
+              style="width: 150px; height: 150px;"
+            >
+              <div slot="error">
+                <i class="el-icon-document" />
+              </div>
+            </el-image>
+          </el-descriptions-item>
+          <el-descriptions-item label="表面性质计算方法" :span="2">{{ detailFormData.calculationMethod2 }}</el-descriptions-item>
+          <el-descriptions-item label="表面原子层数">{{ detailFormData.numberOfAtomicLayers1 }}</el-descriptions-item>
+          <el-descriptions-item label="表面能量">{{ detailFormData.surfaceEnergyJm21 }}</el-descriptions-item>
+          <el-descriptions-item label="表面电荷分布">
+            <el-image
+              :src=" detailFormData.chargeDistribution2 "
+              :preview-src-list="[detailFormData.chargeDistribution2]"
+              fit="contain"
+              lazy
+              style="width: 150px; height: 150px;"
+            >
+              <div slot="error">
+                <i class="el-icon-document" />
+              </div>
+            </el-image>
+          </el-descriptions-item>
+          <el-descriptions-item label="表面能带间隙">{{ detailFormData.bandGapEv2 }}</el-descriptions-item>
+          <el-descriptions-item label="表面能带分布">
+            <el-image
+              :src=" detailFormData.energyBand2 "
+              :preview-src-list="[detailFormData.energyBand2]"
+              fit="contain"
+              lazy
+              style="width: 150px; height: 150px;"
+            >
+              <div slot="error">
+                <i class="el-icon-document" />
+              </div>
+            </el-image>
+          </el-descriptions-item>
+          <el-descriptions-item label="表面电子态密度">
+            <el-image
+              :src=" detailFormData.densityOfState2 "
+              :preview-src-list="[detailFormData.densityOfState2]"
+              fit="contain"
+              lazy
+              style="width: 150px; height: 150px;"
+            >
+              <div slot="error">
+                <i class="el-icon-document" />
+              </div>
+            </el-image>
+          </el-descriptions-item>
         </el-descriptions>
         <div slot="footer" class="dialog-footer">
           <el-button type="warning" @click="detailFormVisible = false">关闭</el-button>
@@ -139,17 +233,17 @@
         <el-table-column prop="name" label="矿物名称" />
         <el-table-column prop="kindId" label="矿物种类">
           <template slot-scope="{ row }">
-            {{ getKindById(row.kindId) }}
+            <el-tag size="small">{{ getKindById(row.kindId) }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="elementComposition" label="元素组成" />
+<!--        <el-table-column prop="elementComposition" label="元素组成" />-->
         <el-table-column prop="chemicalFormula" label="化学式" />
         <el-table-column prop="crystalStructure" label="晶体结构">
           <template slot-scope="{ row }">
             <el-image
               :src=" row.crystalStructure "
               :preview-src-list="[row.crystalStructure]"
-              fit="contain"
+              fit="cover"
               lazy
               class="el-avatar"
             >
@@ -161,27 +255,27 @@
         </el-table-column>
         <el-table-column prop="crystalSpaceGroup" label="晶体空间群" />
         <el-table-column prop="mainCleavagePlane1" label="主要理解面" />
-        <el-table-column prop="mainCleavagePlane1Sideview" label="侧视图">
-          <template slot-scope="{ row }">
-            <el-image
-              :src=" row.mainCleavagePlane1Sideview "
-              :preview-src-list="[row.mainCleavagePlane1Sideview]"
-              fit="contain"
-              lazy
-              class="el-avatar"
-            >
-              <div slot="error">
-                <i class="el-icon-document" />
-              </div>
-            </el-image>
-          </template>
-        </el-table-column>
+<!--        <el-table-column prop="mainCleavagePlane1Sideview" label="侧视图">-->
+<!--          <template slot-scope="{ row }">-->
+<!--            <el-image-->
+<!--              :src=" row.mainCleavagePlane1Sideview "-->
+<!--              :preview-src-list="[row.mainCleavagePlane1Sideview]"-->
+<!--              fit="cover"-->
+<!--              lazy-->
+<!--              class="el-avatar"-->
+<!--            >-->
+<!--              <div slot="error">-->
+<!--                <i class="el-icon-document" />-->
+<!--              </div>-->
+<!--            </el-image>-->
+<!--          </template>-->
+<!--        </el-table-column>-->
         <el-table-column prop="mainCleavagePlane1Topview" label="俯视图">
           <template slot-scope="{ row }">
             <el-image
               :src=" row.mainCleavagePlane1Topview "
               :preview-src-list="[row.mainCleavagePlane1Topview]"
-              fit="contain"
+              fit="cover"
               lazy
               class="el-avatar"
             >
@@ -191,16 +285,16 @@
             </el-image>
           </template>
         </el-table-column>
-        <el-table-column prop="calculationMethod1" label="矿物性质计算方法" />
-        <el-table-column prop="electionEnergyEv1" label="电子能级能量" />
-        <el-table-column prop="chargeDistribution1" label="电荷分布" />
-        <el-table-column prop="bandGap1" label="能带间隙" />
+<!--        <el-table-column prop="calculationMethod1" label="矿物性质计算方法" />-->
+<!--        <el-table-column prop="electionEnergyEv1" label="电子能级能量" />-->
+<!--        <el-table-column prop="chargeDistribution1" label="电荷分布" />-->
+<!--        <el-table-column prop="bandGap1" label="能带间隙" />-->
         <el-table-column prop="energyBand1" label="能带分布">
           <template slot-scope="{ row }">
             <el-image
               :src=" row.energyBand1 "
               :preview-src-list="[row.energyBand1]"
-              fit="contain"
+              fit="cover"
               lazy
               class="el-avatar"
             >
@@ -215,7 +309,7 @@
             <el-image
               :src=" row.densityOfState1 "
               :preview-src-list="[row.densityOfState1]"
-              fit="contain"
+              fit="cover"
               lazy
               class="el-avatar"
             >
@@ -225,31 +319,31 @@
             </el-image>
           </template>
         </el-table-column>
-        <el-table-column prop="calculationMethod2" label="表面性质计算方法" />
+<!--        <el-table-column prop="calculationMethod2" label="表面性质计算方法" />-->
         <el-table-column prop="numberOfAtomicLayers1" label="表面原子层数" />
-        <el-table-column prop="surfaceEnergyJm21" label="表面能量" />
-        <el-table-column prop="chargeDistribution2" label="表面电荷分布">
-          <template slot-scope="{ row }">
-            <el-image
-              :src=" row.chargeDistribution2 "
-              :preview-src-list="[row.chargeDistribution2]"
-              fit="contain"
-              lazy
-              class="el-avatar"
-            >
-              <div slot="error">
-                <i class="el-icon-document" />
-              </div>
-            </el-image>
-          </template>
-        </el-table-column>
-        <el-table-column prop="bandGapEv2" label="表面能带间隙" />
+<!--        <el-table-column prop="surfaceEnergyJm21" label="表面能量" />-->
+<!--        <el-table-column prop="chargeDistribution2" label="表面电荷分布">-->
+<!--          <template slot-scope="{ row }">-->
+<!--            <el-image-->
+<!--              :src=" row.chargeDistribution2 "-->
+<!--              :preview-src-list="[row.chargeDistribution2]"-->
+<!--              fit="cover"-->
+<!--              lazy-->
+<!--              class="el-avatar"-->
+<!--            >-->
+<!--              <div slot="error">-->
+<!--                <i class="el-icon-document" />-->
+<!--              </div>-->
+<!--            </el-image>-->
+<!--          </template>-->
+<!--        </el-table-column>-->
+<!--        <el-table-column prop="bandGapEv2" label="表面能带间隙" />-->
         <el-table-column prop="energyBand2" label="表面能带分布">
           <template slot-scope="{ row }">
             <el-image
               :src=" row.energyBand2 "
               :preview-src-list="[row.energyBand2]"
-              fit="contain"
+              fit="cover"
               lazy
               class="el-avatar"
             >
@@ -259,24 +353,32 @@
             </el-image>
           </template>
         </el-table-column>
-        <el-table-column prop="densityOfState2" label="表面电子态密度">
-          <template slot-scope="{ row }">
-            <el-image
-              :src=" row.densityOfState2 "
-              :preview-src-list="[row.densityOfState2]"
-              fit="contain"
-              lazy
-              class="el-avatar"
-            >
-              <div slot="error">
-                <i class="el-icon-document" />
-              </div>
-            </el-image>
-          </template>
-        </el-table-column>
-        <el-table-column v-if="checkPer(['admin','crystal:edit','crystal:del'])" label="操作" width="180px" align="center">
+<!--        <el-table-column prop="densityOfState2" label="表面电子态密度">-->
+<!--          <template slot-scope="{ row }">-->
+<!--            <el-image-->
+<!--              :src=" row.densityOfState2 "-->
+<!--              :preview-src-list="[row.densityOfState2]"-->
+<!--              fit="cover"-->
+<!--              lazy-->
+<!--              class="el-avatar"-->
+<!--            >-->
+<!--              <div slot="error">-->
+<!--                <i class="el-icon-document" />-->
+<!--              </div>-->
+<!--            </el-image>-->
+<!--          </template>-->
+<!--        </el-table-column>-->
+        <el-table-column
+          v-if="checkPer(['admin','crystal:edit','crystal:del'])"
+          label="操作"
+          width="180px"
+          align="center"
+          fixed="right"
+        >
           <template slot-scope="scope">
-            <el-button size="mini" type="info" icon="el-icon-message" @click="handleDetailClick"/>
+            <el-tooltip content="矿物详情" placement="top" effect="light">
+              <el-button size="mini" type="info" icon="el-icon-message" @click="handleDetailClick(scope.row)" />
+            </el-tooltip>
             <udOperation
               :data="scope.row"
               :permission="permission"
@@ -310,13 +412,13 @@ export default {
   },
   data() {
     return {
-      formItemWidth: '400px',
       permission: {
         add: ['admin', 'crystal:add'],
         edit: ['admin', 'crystal:edit'],
         del: ['admin', 'crystal:del']
       },
       kindDatas: [],
+      detailFormData: {},
       rules: {
         crystalId: [
           { required: true, message: 'ID不能为空', trigger: 'blur' }
@@ -346,7 +448,8 @@ export default {
       form.enabled = `${form.enabled}`
     },
     // 获取详情做的操作
-    handleDetailClick() {
+    handleDetailClick(row) {
+      this.detailFormData = row
       this.detailFormVisible = true
     },
     // 获取弹窗内类别数据

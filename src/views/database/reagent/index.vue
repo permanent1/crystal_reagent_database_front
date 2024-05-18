@@ -8,8 +8,8 @@
         <el-input v-model="query.name" clearable placeholder="浮选试剂名称" style="width: 185px;" class="filter-item" @keyup.enter.native="crud.toQuery" />
         <date-range-picker
           v-model="query.updateTime"
-          start-placeholder="updateTimeStart"
-          end-placeholder="updateTimeStart"
+          start-placeholder="开始时间"
+          end-placeholder="结束时间"
           class="date-item"
         />
         <rrOperation :crud="crud" />
@@ -75,32 +75,72 @@
           </el-form-item>
         </el-form>
         <div slot="footer" class="dialog-footer">
-          <el-button type="text" @click="crud.cancelCU">取消</el-button>
+          <el-button type="text" style="margin-right: 15px" @click="crud.cancelCU">取消</el-button>
           <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
+        </div>
+      </el-dialog>
+      <!--数据详情-->
+      <el-dialog :close-on-click-modal="false" :visible.sync="detailFormVisible" width="950px">
+        <el-descriptions title="矿物结构详细信息" direction="vertical" :column="4" border>
+          <el-descriptions-item label="浮选试剂名称">{{ detailFormData.name }}</el-descriptions-item>
+          <el-descriptions-item label="浮选药剂使用方法或工艺">{{ detailFormData.method }}</el-descriptions-item>
+          <el-descriptions-item label="矿物种类" :span="2">
+            <el-tag size="small">{{ getKindById(detailFormData.kindId) }}</el-tag>
+          </el-descriptions-item>
+          <el-descriptions-item label="真空中能量">{{ detailFormData.energyVacuum }}</el-descriptions-item>
+          <el-descriptions-item label="SMD能量">{{ detailFormData.energySmd }}</el-descriptions-item>
+          <el-descriptions-item label="溶剂自由能">{{ detailFormData.solvationFreeEnergy }}</el-descriptions-item>
+          <el-descriptions-item label="最高占据分子轨道的能量（HOMO-1）">{{ detailFormData.homoMinus1 }}</el-descriptions-item>
+          <el-descriptions-item label="最高占据分子轨道的能量（HOMO）">{{ detailFormData.homo }}</el-descriptions-item>
+          <el-descriptions-item label="最低未占据分子轨道的能量（LUMO）">{{ detailFormData.lumo }}</el-descriptions-item>
+          <el-descriptions-item label="最低未占据分子轨道的能量（LUMO+1）">{{ detailFormData.lumoPlus1 }}</el-descriptions-item>
+          <el-descriptions-item label="HOMO-LUMO能隙">{{ detailFormData.homoLumoGap }}</el-descriptions-item>
+          <el-descriptions-item label="零点修正">{{ detailFormData.zeroPointCorrection }}</el-descriptions-item>
+          <el-descriptions-item label="零点振动能">{{ detailFormData.zpve }}</el-descriptions-item>
+          <el-descriptions-item label="电离势">{{ detailFormData.vea }}</el-descriptions-item>
+          <el-descriptions-item label="电子亲和势">{{ detailFormData.vip }}</el-descriptions-item>
+          <el-descriptions-item label="基本能隙">{{ detailFormData.fundamentalGap }}</el-descriptions-item>
+          <el-descriptions-item label="偶极矩">{{ detailFormData.dipoleMoment }}</el-descriptions-item>
+        </el-descriptions>
+        <div slot="footer" class="dialog-footer">
+          <el-button type="warning" @click="detailFormVisible = false">关闭</el-button>
         </div>
       </el-dialog>
       <!--表格渲染-->
       <el-table ref="table" v-loading="crud.loading" :data="crud.data" size="small" style="width: 100%;" @selection-change="crud.selectionChangeHandler">
         <el-table-column type="selection" width="55" />
-        <el-table-column prop="name" label="浮选试剂名称" />
-        <el-table-column prop="kindId" label="浮选矿物类别" />
-        <el-table-column prop="method" label="浮选药剂使用方法或工艺" />
+        <el-table-column prop="name" label="试剂名称" width="150" />
+        <el-table-column prop="kindId" label="矿物类别">
+          <template slot-scope="{ row }">
+            <el-tag size="small">{{ getKindById(row.kindId) }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="method" label="使用方法或工艺" width="150" />
         <el-table-column prop="energyVacuum" label="真空中能量" />
         <el-table-column prop="energySmd" label="SMD能量" />
         <el-table-column prop="solvationFreeEnergy" label="溶剂自由能" />
-        <el-table-column prop="homoMinus1" label="最高占据分子轨道的能量（HOMO-1）" />
-        <el-table-column prop="homo" label="最高占据分子轨道的能量（HOMO）" />
-        <el-table-column prop="lumo" label="最低未占据分子轨道的能量（LUMO）" />
-        <el-table-column prop="lumoPlus1" label="最低未占据分子轨道的能量（LUMO+1）" />
-        <el-table-column prop="homoLumoGap" label="HOMO-LUMO能隙" />
-        <el-table-column prop="zeroPointCorrection" label="零点修正" />
+<!--        <el-table-column prop="homoMinus1" label="HOMO-1" />-->
+        <el-table-column prop="homo" label="HOMO" />
+        <el-table-column prop="lumo" label="LUMO" />
+<!--        <el-table-column prop="lumoPlus1" label="LUMO+1" />-->
+<!--        <el-table-column prop="homoLumoGap" label="HOMO-LUMO能隙" />-->
+<!--        <el-table-column prop="zeroPointCorrection" label="零点修正" />-->
         <el-table-column prop="zpve" label="零点振动能" />
-        <el-table-column prop="vea" label="电离势" />
-        <el-table-column prop="vip" label="电子亲和势" />
+<!--        <el-table-column prop="vea" label="电离势" />-->
+<!--        <el-table-column prop="vip" label="电子亲和势" />-->
         <el-table-column prop="fundamentalGap" label="基本能隙" />
         <el-table-column prop="dipoleMoment" label="偶极矩" />
-        <el-table-column v-if="checkPer(['admin','reagent:edit','reagent:del'])" label="操作" width="150px" align="center">
+        <el-table-column
+          v-if="checkPer(['admin','reagent:edit','reagent:del'])"
+          label="操作"
+          width="180px"
+          align="center"
+          fixed="right"
+        >
           <template slot-scope="scope">
+            <el-tooltip content="矿物详情" placement="top" effect="light">
+              <el-button size="mini" type="info" icon="el-icon-message" @click="handleDetailClick(scope.row)" />
+            </el-tooltip>
             <udOperation
               :data="scope.row"
               :permission="permission"
@@ -121,11 +161,13 @@ import rrOperation from '@crud/RR.operation'
 import crudOperation from '@crud/CRUD.operation'
 import udOperation from '@crud/UD.operation'
 import pagination from '@crud/Pagination'
+import DateRangePicker from '@/components/DateRangePicker'
+import { getKinds } from '@/api/kind'
 
 const defaultForm = { reagentId: null, name: null, kindId: null, method: null, energyVacuum: null, energySmd: null, solvationFreeEnergy: null, homoMinus1: null, homo: null, lumo: null, lumoPlus1: null, homoLumoGap: null, zeroPointCorrection: null, zpve: null, vea: null, vip: null, fundamentalGap: null, dipoleMoment: null, createTime: null, updateTime: null }
 export default {
   name: 'Reagent',
-  components: { pagination, crudOperation, rrOperation, udOperation },
+  components: { pagination, crudOperation, rrOperation, udOperation, DateRangePicker },
   mixins: [presenter(), header(), form(defaultForm), crud()],
   cruds() {
     return CRUD({ title: '浮选试剂', url: 'api/reagent', idField: 'reagentId', sort: 'reagentId,desc', crudMethod: { ...crudReagent }})
@@ -137,6 +179,8 @@ export default {
         edit: ['admin', 'reagent:edit'],
         del: ['admin', 'reagent:del']
       },
+      kindDatas: [],
+      detailFormData: {},
       rules: {
         reagentId: [
           { required: true, message: 'ID不能为空', trigger: 'blur' }
@@ -150,18 +194,42 @@ export default {
       },
       queryTypeOptions: [
         { key: 'name', display_name: '浮选试剂名称' }
-      ]
+      ],
+      detailFormVisible: false
     }
   },
   methods: {
     // 钩子：在获取表格数据之前执行，false 则代表不获取数据
     [CRUD.HOOK.beforeRefresh]() {
+      this.getKinds()
       return true
+    },
+    // 获取详情做的操作
+    handleDetailClick(row) {
+      this.detailFormData = row
+      this.detailFormVisible = true
+    },
+    // 获取弹窗内类别数据
+    getKinds() {
+      getKinds({ enabled: true }).then(res => {
+        this.kindDatas = res.content
+      })
+    },
+    // 根据KindId来获取kind
+    getKindById(kindId) {
+      const kind = this.kindDatas.find(k => k.id === kindId)
+      return kind ? kind.kind : '未知种类'
     }
   }
 }
 </script>
 
-<style scoped>
-
+<style rel="stylesheet/scss" lang="scss" scoped>
+::v-deep .vue-treeselect__control,::v-deep .vue-treeselect__placeholder,::v-deep .vue-treeselect__single-value {
+  height: 30px;
+  line-height: 30px;
+}
+.el-table td.el-table__cell div {
+  display: inline-block;
+}
 </style>
